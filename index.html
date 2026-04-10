@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VocaFlow v0.6</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="site-shell">
+    <header class="topbar">
+      <div class="brand-block">
+        <div class="brand-badge">VocaFlow v0.6</div>
+        <h1>Learn, search, review, and keep your progress in a simple public-ready tool.</h1>
+        <p class="topbar-text">
+          A beginner-friendly vocabulary learning website built with pure HTML, CSS, and JavaScript.
+        </p>
+      </div>
+    </header>
+
+    <nav class="main-nav">
+      <button class="nav-btn active" data-view="home">Home</button>
+      <button class="nav-btn" data-view="learn">Learn</button>
+      <button class="nav-btn" data-view="review">Review</button>
+      <button class="nav-btn" data-view="quiz">Quiz</button>
+      <button class="nav-btn" data-view="sentence">Sentence Builder</button>
+      <button class="nav-btn" data-view="stats">Stats</button>
+    </nav>
+
+    <div id="globalMessage" class="global-message"></div>
+
+    <!-- hidden import input -->
+    <input
+      id="importProgressInput"
+      type="file"
+      accept=".json,application/json"
+      hidden
+    />
+
+    <main class="page-content">
+      <!-- Home -->
+      <section id="home" class="view active">
+        <div class="hero-panel">
+          <div class="hero-left">
+            <span class="section-chip">Today’s Learning Plan</span>
+            <h2>Study 50 words, search fast, filter by category, hear pronunciation, and review weak words.</h2>
+            <p class="hero-text">
+              VocaFlow now includes onboarding, progress backup, import/export tools, and a clearer public-use layout.
+            </p>
+
+            <div class="hero-actions">
+              <button id="startLearningBtn" class="btn btn-primary">開始學習</button>
+              <button id="goReviewBtn" class="btn btn-secondary">去複習</button>
+              <button id="goQuizBtn" class="btn btn-secondary">去做 Quiz</button>
+              <button id="goSentenceBtn" class="btn btn-secondary">去造句</button>
+            </div>
+          </div>
+
+          <div class="hero-right card">
+            <p class="mini-label">Daily Progress</p>
+            <div id="homeProgressBlock"></div>
+          </div>
+        </div>
+
+        <div class="section-heading">
+          <div>
+            <p class="section-kicker">Overview</p>
+            <h3>Today’s dashboard</h3>
+          </div>
+          <p class="section-note">Learn new words, search by keyword, filter by category, and review what needs work.</p>
+        </div>
+
+        <div id="homeStatsGrid" class="stats-grid"></div>
+
+        <div class="section-heading">
+          <div>
+            <p class="section-kicker">Today’s Review</p>
+            <h3>Words that need your attention</h3>
+          </div>
+        </div>
+
+        <div id="homeReviewBlock"></div>
+
+        <div class="section-heading">
+          <div>
+            <p class="section-kicker">About</p>
+            <h3>What is VocaFlow</h3>
+          </div>
+        </div>
+
+        <div id="homeInfoGrid" class="info-grid"></div>
+
+        <div class="section-heading">
+          <div>
+            <p class="section-kicker">Tools</p>
+            <h3>Progress and data tools</h3>
+          </div>
+        </div>
+
+        <div id="homeToolsBlock"></div>
+
+        <div class="section-heading">
+          <div>
+            <p class="section-kicker">Task Cards</p>
+            <h3>What you should do today</h3>
+          </div>
+        </div>
+
+        <div id="homeTaskGrid" class="task-grid"></div>
+      </section>
+
+      <!-- Learn -->
+      <section id="learn" class="view">
+        <div class="section-heading">
+          <div>
+            <p class="section-kicker">Learn</p>
+            <h2>Search and filter your target words</h2>
+          </div>
+          <p class="section-note">Search by word, Chinese meaning, or category. Filters work together.</p>
+        </div>
+
+        <div class="learn-tools card">
+          <div class="learn-search-block">
+            <label class="input-label" for="learnSearchInput">Search words</label>
+            <input
+              id="learnSearchInput"
+              class="text-input"
+              type="text"
+              placeholder="Search by word, 中文意思, or category..."
+              autocomplete="off"
+            />
+          </div>
+
+          <div class="learn-filter-block">
+            <p class="filter-label">Category filter</p>
+            <div id="categoryFilterBar" class="filter-bar"></div>
+          </div>
+
+          <div id="learnResultsMeta" class="results-meta"></div>
+        </div>
+
+        <div id="learnEmptyState"></div>
+        <div id="wordList" class="word-grid"></div>
+      </section>
+
+      <!-- Review -->
+      <section id="review" class="view">
+        <div class="section-heading">
+          <div>
+            <p class="section-kicker">Review</p>
+            <h2>Review one word at a time</h2>
+          </div>
+          <p class="section-note">Use Again / Hard / Easy to change future review priority.</p>
+        </div>
+
+        <div id="reviewCard"></div>
+      </section>
+
+      <!-- Word Detail -->
+      <section id="word-detail" class="view">
+        <div class="section-heading">
+          <div>
+            <p class="section-kicker">Word Detail</p>
+            <h2>Study the word carefully</h2>
+          </div>
+          <p class="section-note">Meaning, IPA, category, examples, and pronunciation.</p>
+        </div>
+
+        <div id="wordDetailCard"></div>
+      </section>
+
+      <!-- Quiz -->
+      <section id="quiz" class="view">
+        <div class="section-heading">
+          <div>
+            <p class="section-kicker">Quiz</p>
+            <h2>Fill in the blank</h2>
+          </div>
+          <p class="section-note">Wrong answers increase review priority.</p>
+        </div>
+
+        <div id="quizCard"></div>
+      </section>
+
+      <!-- Sentence Builder -->
+      <section id="sentence" class="view">
+        <div class="section-heading">
+          <div>
+            <p class="section-kicker">Sentence Builder</p>
+            <h2>Use the word in your own sentence</h2>
+          </div>
+          <p class="section-note">Sentence practice also counts as word exposure.</p>
+        </div>
+
+        <div id="sentenceCard"></div>
+      </section>
+
+      <!-- Stats -->
+      <section id="stats" class="view">
+        <div class="section-heading">
+          <div>
+            <p class="section-kicker">Stats</p>
+            <h2>Your learning dashboard</h2>
+          </div>
+          <p class="section-note">See learning, review, pronunciation, and category progress.</p>
+        </div>
+
+        <div id="statsCard"></div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>Pure HTML + CSS + JavaScript • No npm • No login • No database</p>
+    </footer>
+  </div>
+
+  <!-- onboarding modal -->
+  <div id="onboardingModal" class="modal-overlay">
+    <div class="modal-card">
+      <span class="section-chip">Welcome to VocaFlow</span>
+      <h2 class="modal-title">A simple way to learn words every day</h2>
+      <p class="modal-text">
+        This guide appears the first time you open the site.
+      </p>
+
+      <div class="modal-info-box">
+        <h4>Recommended flow</h4>
+        <ol class="modal-list">
+          <li>Go to <strong>Learn</strong> and explore the words.</li>
+          <li>Do the <strong>Quiz</strong> to check understanding.</li>
+          <li>Use <strong>Sentence Builder</strong> to write your own sentence.</li>
+          <li>Go to <strong>Review</strong> and revisit weak words.</li>
+        </ol>
+      </div>
+
+      <div class="modal-info-box">
+        <h4>Good to know</h4>
+        <p>
+          Your current progress is stored in this browser only. You can export a backup file from the Home page.
+        </p>
+      </div>
+
+      <div class="button-row">
+        <button id="onboardingStartBtn" class="btn btn-primary">Start Learning</button>
+        <button id="onboardingCloseBtn" class="btn btn-secondary">Close Guide</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
